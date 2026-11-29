@@ -1,0 +1,30 @@
+# Meridian Valley Health - lateral movement detection rules
+# Owner: SOC Detection Engineering. Local SID range 1000101-1000199.
+# Address groups (WORKSTATION_NET, SERVER_NET, DC_SERVERS, JUMP_HOST, ADMIN_SOURCES) are defined in
+# config/address-groups.yaml. ADMIN_SOURCES = jump host, backup server, deployment server.
+# Every rule must pass tests/run_tests.sh (alert on known_bad.pcap, silent on known_good.pcap).
+
+# R1  T1021.002 - Admin share (ADMIN$ or a drive share like C$) on a server, from anything other than
+#     the approved admin sources. BKP01 and DEPLOY01 use admin shares every night by design, so they
+#     are excluded by source address (not suppressed), and known_good.pcap replays that backup traffic.
+alert smb [$HOME_NET,!$ADMIN_SOURCES] any -> $SERVER_NET any (msg:"MVH LATERAL SMB admin share on server from non-admin source"; flow:established,to_server; smb.share; content:"$"; endswith; pcre:"/(^|\x5c)(ADMIN|[a-z])\x24$/i"; threshold:type limit, track by_src, count 1, seconds 300; classtype:policy-violation; sid:1000101; rev:1; metadata:mitre_tactic_id TA0008, mitre_technique_id T1021.002, created_at 2026_11_29, updated_at 2026_11_29;)
+
+# R2  T1021.002 - Workstation-to-workstation admin share fan-out. Fires once one workstation passes
+#     5 admin-share tree connects to other workstations within 2 minutes. Counts matches, not distinct hosts; the SIEM
+#     fan-out correlation (C1) counts distinct destinations.
+alert smb $WORKSTATION_NET any -> $WORKSTATION_NET any (msg:"MVH LATERAL SMB admin share fan-out between workstations"; flow:established,to_server; smb.share; content:"$"; endswith; pcre:"/(^|\x5c)(ADMIN|[a-z])\x24$/i"; detection_filter:track by_src, count 5, seconds 120; classtype:policy-violation; sid:1000102; rev:1; metadata:mitre_tactic_id TA0008, mitre_technique_id T1021.002, created_at 2026_11_29, updated_at 2026_11_29;)
+
+# R3  T1570 - Executable or script written over SMB by a user workstation. Deployment server pushes
+#     are excluded by the source address (DEPLOY01 is in SERVER_NET).
+alert smb $WORKSTATION_NET any -> $HOME_NET any (msg:"MVH LATERAL executable written over SMB from workstation"; flow:established,to_server; file.name; pcre:"/\.(exe|dll|ps1|bat|scr|msi)$/i"; classtype:policy-violation; sid:1000103; rev:1; metadata:mitre_tactic_id TA0008, mitre_technique_id T1570, created_at 2026_11_29, updated_at 2026_11_29;)
+
+# R4  T1021.001 - RDP from a user workstation directly to a server. Policy: server RDP only from JUMP01.
+alert rdp $WORKSTATION_NET any -> $SERVER_NET any (msg:"MVH LATERAL RDP from workstation to server bypassing jump host"; flow:established,to_server; threshold:type limit, track by_src, count 1, seconds 600; classtype:policy-violation; sid:1000104; rev:1; metadata:mitre_tactic_id TA0008, mitre_technique_id T1021.001, created_at 2026_11_29, updated_at 2026_11_29;)
+
+# R5  T1021.001 + T1078.002 - RDP to a domain controller from anything other than the jump host.
+#     Highest priority: domain controller control reaches every clinical system.
+alert rdp [$HOME_NET,!$JUMP_HOST] any -> $DC_SERVERS any (msg:"MVH LATERAL RDP to domain controller not from jump host"; flow:established,to_server; classtype:policy-violation; priority:1; sid:1000105; rev:1; metadata:mitre_tactic_id TA0008, mitre_technique_id T1021.001, mitre_technique_id T1078.002, created_at 2026_11_29, updated_at 2026_11_29;)
+
+# R6  T1569.002 via T1021.002 - Service Control Manager pipe opened over SMB (PsExec-style remote
+#     execution) from anything other than the approved admin sources.
+alert smb [$HOME_NET,!$ADMIN_SOURCES] any -> $HOME_NET any (msg:"MVH LATERAL remote service control (svcctl pipe) over SMB"; flow:established,to_server; smb.named_pipe; content:"svcctl"; nocase; endswith; classtype:policy-violation; sid:1000106; rev:1; metadata:mitre_tactic_id TA0002, mitre_technique_id T1569.002, mitre_technique_id T1021.002, created_at 2026_11_29, updated_at 2026_11_29;)

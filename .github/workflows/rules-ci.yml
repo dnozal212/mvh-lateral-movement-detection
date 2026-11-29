@@ -1,0 +1,64 @@
+# Detection-as-code pipeline for the MVH lateral movement rules.
+# Pull request: lint, suricata -T, replay known-bad and known-good captures. Merge is blocked on failure
+# (branch protection on main requires this check plus one approving review from a second engineer).
+# After merge: stage 1 deploys to the pilot sensor in alert mode; stage 2 (all sensors) waits for a
+# manual approval in the "production-sensors" environment after the 72-hour pilot review.
+
+name: suricata-rules-ci
+
+on:
+  pull_request:
+    paths: ["rules/**", "config/**", "evidence/pcaps/**", "tests/**", "tools/**"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Install Suricata (OISF stable PPA)
+        run: |
+          sudo add-apt-repository -y ppa:oisf/suricata-stable
+          sudo apt-get update && sudo apt-get install -y suricata
+      - name: Rev-bump check against main
+        if: github.event_name == 'pull_request'
+        run: |
+          git show origin/main:rules/mvh-lateral-movement.rules > /tmp/main.rules || true
+          python3 tools/lint_rules.py rules/mvh-lateral-movement.rules --base /tmp/main.rules
+      - name: Lint, syntax test, replay tests
+        run: bash tests/run_tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation
+          path: |
+            validation/validation-output.txt
+            out/**/eve.json
+
+  deploy-pilot:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: pilot-sensor          # SENS-CORE-A only, alert mode
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push rules to pilot sensor and reload
+        run: |
+          echo "rsync rules/mvh-lateral-movement.rules to sens-core-a:/var/lib/suricata/rules/"
+          echo "ssh sens-core-a 'suricatasc -c reload-rules'"
+          echo "Record git SHA $GITHUB_SHA in the sensor change log"
+
+  deploy-all:
+    needs: deploy-pilot
+    runs-on: ubuntu-24.04
+    environment: production-sensors    # requires SOC Manager approval after the pilot review
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push rules to all east-west sensors and reload
+        run: |
+          for s in sens-core-a sens-core-b sens-intfw-clin sens-dc; do
+            echo "rsync rules to $s and run: suricatasc -c reload-rules"
+          done

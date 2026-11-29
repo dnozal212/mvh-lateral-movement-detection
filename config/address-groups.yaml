@@ -1,0 +1,15 @@
+# Meridian Valley Health address groups for the lateral movement rules.
+# Merge these into vars.address-groups in each sensor's suricata.yaml.
+# tests/run_tests.sh passes the same values with --set, so CI and production agree.
+# Changing this file is a rule change: it goes through the same pull request and replay tests.
+
+vars:
+  address-groups:
+    HOME_NET: "[10.0.0.0/8]"
+    EXTERNAL_NET: "!$HOME_NET"
+    WORKSTATION_NET: "[10.20.0.0/16]"      # billing, nursing, IT workstations
+    SERVER_NET: "[10.30.0.0/16]"           # file, application, identity and admin servers
+    CLINICAL_NET: "[10.40.0.0/16]"         # EHR, PACS, lab and pharmacy systems
+    DC_SERVERS: "[10.30.0.10,10.30.0.11]"  # DC01, DC02
+    JUMP_HOST: "[10.30.10.5]"              # JUMP01, the only approved RDP source for servers
+    ADMIN_SOURCES: "[10.30.10.5,10.30.0.50,10.30.0.60]"   # JUMP01, BKP01 backup, DEPLOY01 software deployment

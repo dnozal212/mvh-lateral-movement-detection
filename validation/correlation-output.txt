@@ -1,0 +1,50 @@
+Individual detections after the baseline period: 34
+  C1 fan-out         1
+  C2 first-seen      6
+  C3 tier breach     26
+  C4 service create  1
+
+Correlated cases (2+ independent detection types, same source, 15 min): 5
+
+Case 1  source 10.20.14.37  opened 2026-10-23 14:24:30 UTC  (+0:02:30 after first malicious SMB)
+   14:23:52  C1 fan-out         9 distinct hosts on TCP 445 in 112s
+   14:23:52  C2 first-seen      hd-tnguyen -> FS01.mvh.local (type 3), never seen in 30-day baseline
+   14:23:52  C3 tier breach     help desk account hd-tnguyen logged on to server FS01.mvh.local
+   14:23:59  C4 service create  service installed on FS01.mvh.local by hd-tnguyen
+   14:24:30  C3 tier breach     help desk account hd-tnguyen logged on to server FS01.mvh.local
+
+Case 2  source 10.30.0.21  opened 2026-10-24 04:37:00 UTC  (+14:15:00 after first malicious SMB)
+   04:27:02  C2 first-seen      da-rpatel -> DC02.mvh.local (type 10), never seen in 30-day baseline
+   04:27:02  C3 tier breach     domain admin da-rpatel logon to DC02.mvh.local not from JUMP01
+   04:37:00  C2 first-seen      da-rpatel -> APP01.mvh.local (type 3), never seen in 30-day baseline
+   04:37:00  C3 tier breach     domain admin da-rpatel logon to APP01.mvh.local not from JUMP01
+
+Case 3  source 10.30.0.21  opened 2026-10-24 04:59:00 UTC  (+14:37:00 after first malicious SMB)
+   04:59:00  C2 first-seen      da-rpatel -> FS02.mvh.local (type 3), never seen in 30-day baseline
+   04:59:00  C3 tier breach     domain admin da-rpatel logon to FS02.mvh.local not from JUMP01
+
+Case 4  source 10.30.0.21  opened 2026-10-25 03:15:00 UTC  (+1 day, 12:53:00 after first malicious SMB)
+   03:15:00  C2 first-seen      da-rpatel -> PACS01.mvh.local (type 3), never seen in 30-day baseline
+   03:15:00  C3 tier breach     domain admin da-rpatel logon to PACS01.mvh.local not from JUMP01
+
+Case 5  source 10.30.0.21  opened 2026-10-25 03:58:02 UTC  (+1 day, 13:36:02 after first malicious SMB)
+   03:47:00  C2 first-seen      da-rpatel -> EHR-APP01.mvh.local (type 3), never seen in 30-day baseline
+   03:47:00  C3 tier breach     domain admin da-rpatel logon to EHR-APP01.mvh.local not from JUMP01
+   03:58:02  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
+
+Stand-alone high-severity detections (page on these even without a second signal):
+   2026-10-23 14:23:59  C4 service create  service installed on FS01.mvh.local by hd-tnguyen
+   2026-10-23 17:24:30  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
+   2026-10-23 17:26:28  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
+   2026-10-24 04:27:02  C3 tier breach     domain admin da-rpatel logon to DC02.mvh.local not from JUMP01
+   2026-10-25 03:58:02  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
+   2026-10-26 03:52:02  C3 tier breach     domain admin da-rpatel logon to DC02.mvh.local not from JUMP01
+   2026-10-27 03:15:02  C3 tier breach     domain admin da-rpatel logon to DC02.mvh.local not from JUMP01
+   2026-10-28 04:12:00  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
+   2026-10-28 04:39:02  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
+   2026-10-29 03:40:02  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
+   2026-10-30 05:32:02  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
+
+Baseline false-positive check (rules run over Oct 5 - Oct 22, incl. Oct 6 patch push to 100 workstations):
+  detections: 1   correlated cases: 0
+   10-20 14:05  C2 first-seen      bill-znew -> FS01.mvh.local (type 3), never seen in 30-day baseline

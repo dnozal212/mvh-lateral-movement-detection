@@ -1,0 +1,19 @@
+{
+  "_comment": "Minimum alerts per SID on known_bad.pcap; every SID must be silent on known_good.pcap.",
+  "known_bad": {
+    "1000101": 1,
+    "1000102": 1,
+    "1000103": 1,
+    "1000104": 1,
+    "1000105": 1,
+    "1000106": 1
+  },
+  "known_good": {
+    "1000101": 0,
+    "1000102": 0,
+    "1000103": 0,
+    "1000104": 0,
+    "1000105": 0,
+    "1000106": 0
+  }
+}

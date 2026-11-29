@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="11in" height="8.5in" viewBox="0 0 1650 1275" font-family="Inter, Arial, Helvetica, sans-serif">
+<defs><marker id="a-sys" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6fdb"/></marker><marker id="a-ipf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1e9e6a"/></marker><marker id="a-eve" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e07b00"/></marker><marker id="a-act" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b"/></marker><marker id="a-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7a5cc7"/></marker></defs>
+<rect width="1650" height="1275" fill="#ffffff"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#1d2733" text-anchor="start">Meridian Valley Health - Centralized Logging and East-West Monitoring</text>
+<text x="30" y="72" font-size="13" font-weight="400" fill="#5b6675" text-anchor="start">Detection package for SMB/RDP lateral movement  |  NIST SP 800-92 log management tiers  |  CIS Controls v8.1 Control 8 and 13  |  fictional network</text>
+<text x="30" y="108" font-size="14" font-weight="700" fill="#1d2733" text-anchor="start">1  GENERATION  -  where evidence is created</text>
+<text x="30" y="126" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Sensors sit where workstation, server and clinical traffic crosses</text>
+<text x="665" y="108" font-size="14" font-weight="700" fill="#1d2733" text-anchor="start">2  COLLECTION  -  transport and storage</text>
+<text x="665" y="126" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Separate logging VLAN, TLS everywhere, one clock</text>
+<text x="1030" y="108" font-size="14" font-weight="700" fill="#1d2733" text-anchor="start">3  ANALYSIS AND RESPONSE</text>
+<text x="1030" y="126" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">SIEM correlates, XDR sees hosts and identity, SOAR acts within limits</text>
+<rect x="30" y="140" width="600" height="170" rx="10" fill="#eef4fb" stroke="#b8cde8" stroke-width="1.2"/>
+<text x="46" y="162" font-size="14" font-weight="700" fill="#1d2733" text-anchor="start">Workstation zone  10.20.0.0/16</text>
+<rect x="46" y="174" width="180" height="70" rx="8" fill="#ffffff" stroke="#b8cde8" stroke-width="1.2"/>
+<text x="56" y="194.0" font-size="12.5" font-weight="700" fill="#1d2733" text-anchor="start">Billing VLAN</text>
+<text x="56" y="212.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">10.20.14.0/24</text>
+<text x="56" y="227.5" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">BILL-WS-037 (phished)</text>
+<rect x="238" y="174" width="180" height="70" rx="8" fill="#ffffff" stroke="#b8cde8" stroke-width="1.2"/>
+<text x="248" y="194.0" font-size="12.5" font-weight="700" fill="#1d2733" text-anchor="start">Nursing VLAN</text>
+<text x="248" y="212.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">10.20.22.0/24</text>
+<text x="248" y="227.5" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">shared clinical PCs</text>
+<rect x="430" y="174" width="180" height="70" rx="8" fill="#ffffff" stroke="#b8cde8" stroke-width="1.2"/>
+<text x="440" y="194.0" font-size="12.5" font-weight="700" fill="#1d2733" text-anchor="start">IT VLAN</text>
+<text x="440" y="212.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">10.20.2.0/24</text>
+<text x="440" y="227.5" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">IT-WS-015 help desk</text>
+<text x="46" y="266.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Host firewall: inbound TCP 445/3389 from other workstations denied (CIS 4.5, ATT&amp;CK M1037)</text>
+<text x="46" y="281.5" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Windows events 4624, 4672, 5140, 5145, 7045 forwarded by WEF -&gt; syslog over TLS</text>
+<rect x="30" y="330" width="600" height="92" rx="10" fill="#ffffff" stroke="#8a96a6" stroke-width="1.5"/>
+<text x="46" y="354" font-size="14" font-weight="700" fill="#1d2733" text-anchor="start">Core switch (L3)  -  routes workstation VLANs to server zone</text>
+<rect x="46" y="368" width="196" height="22" rx="11" fill="#1e9e6a" stroke="#1e9e6a" stroke-width="1.2"/>
+<text x="144.0" y="383.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">IPFIX exporter E1, 1:1</text>
+<rect x="252" y="368" width="200" height="22" rx="11" fill="#e07b00" stroke="#e07b00" stroke-width="1.2"/>
+<text x="352.0" y="383.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">SPAN -&gt; SENS-CORE-A/B</text>
+<text x="46" y="410.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Sees workstation-to-workstation and workstation-to-server traffic (steps 3-6)</text>
+<circle cx="600" cy="376" r="15" fill="#e07b00" stroke="#fff" stroke-width="2"/>
+<text x="600" y="381" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">S1</text>
+<rect x="30" y="440" width="600" height="92" rx="10" fill="#ffffff" stroke="#8a96a6" stroke-width="1.5"/>
+<text x="46" y="464" font-size="14" font-weight="700" fill="#1d2733" text-anchor="start">Internal firewall  -  server zone &lt;-&gt; clinical zone</text>
+<rect x="46" y="478" width="170" height="22" rx="11" fill="#1e9e6a" stroke="#1e9e6a" stroke-width="1.2"/>
+<text x="131.0" y="493.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">IPFIX exporter E2</text>
+<rect x="226" y="478" width="190" height="22" rx="11" fill="#e07b00" stroke="#e07b00" stroke-width="1.2"/>
+<text x="321.0" y="493.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">TAP -&gt; SENS-INTFW-CLIN</text>
+<rect x="426" y="478" width="150" height="22" rx="11" fill="#2f6fdb" stroke="#2f6fdb" stroke-width="1.2"/>
+<text x="501.0" y="493.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">syslog allow/deny</text>
+<text x="46" y="520.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Sees server-to-clinical traffic (step 8). Rule: 445/3389 into clinical only from JUMP01</text>
+<circle cx="600" cy="486" r="15" fill="#e07b00" stroke="#fff" stroke-width="2"/>
+<text x="600" y="491" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">S2</text>
+<rect x="30" y="552" width="292" height="238" rx="10" fill="#f1f0fb" stroke="#c6c0ea" stroke-width="1.2"/>
+<text x="46" y="576" font-size="14" font-weight="700" fill="#1d2733" text-anchor="start">Server zone  10.30.0.0/16</text>
+<text x="46" y="600.0" font-size="12.5" font-weight="700" fill="#1d2733" text-anchor="start">DC01, DC02</text>
+<text x="46" y="616.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Tier 0  -  RDP only from JUMP01</text>
+<text x="46" y="640.0" font-size="12.5" font-weight="700" fill="#1d2733" text-anchor="start">FS01, FS02, APP01</text>
+<text x="46" y="656.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">file and app servers</text>
+<text x="46" y="680.0" font-size="12.5" font-weight="700" fill="#1d2733" text-anchor="start">JUMP01</text>
+<text x="46" y="696.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">only approved admin RDP source</text>
+<text x="46" y="720.0" font-size="12.5" font-weight="700" fill="#1d2733" text-anchor="start">BKP01, DEPLOY01</text>
+<text x="46" y="736.0" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">approved admin-share users</text>
+<rect x="46" y="762" width="180" height="22" rx="11" fill="#e07b00" stroke="#e07b00" stroke-width="1.2"/>
+<text x="136.0" y="777.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">TAP DC uplink -&gt; SENS-DC</text>
+<circle cx="296" cy="586" r="15" fill="#e07b00" stroke="#fff" stroke-width="2"/>
+<text x="296" y="591" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">S3</text>
+<rect x="338" y="552" width="292" height="238" rx="10" fill="#fdf0ef" stroke="#eec2bd" stroke-width="1.2"/>
+<text x="354" y="576" font-size="14" font-weight="700" fill="#1d2733" text-anchor="start">Clinical zone  10.40.0.0/16</text>
+<text x="354" y="600" font-size="12.5" font-weight="700" fill="#1d2733" text-anchor="start">EHR-APP01, PACS01,</text>
+<text x="354" y="617" font-size="12.5" font-weight="700" fill="#1d2733" text-anchor="start">lab, pharmacy, biomedical devices</text>
+<text x="354" y="650" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Patient care runs here. Containment</text>
+<text x="354" y="666" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">is never automatic (see table below).</text>
+<text x="354" y="682" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Admin access only through JUMP01;</text>
+<text x="354" y="698" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">vendor remote support via a brokered</text>
+<text x="354" y="714" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">session that is logged and time-boxed.</text>
+<rect x="30" y="808" width="600" height="160" rx="10" fill="#f3f7f1" stroke="#c3d6bb" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="46" y="832" font-size="13.5" font-weight="700" fill="#1d2733" text-anchor="start">Out-of-band logging VLAN (NIST SP 800-92 separate logging network)</text>
+<text x="46" y="856" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Sensors and exporters send on management interfaces, not user VLANs, so an attacker</text>
+<text x="46" y="873" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">on a workstation can neither read nor flood the log stream.</text>
+<text x="46" y="890" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">NTP: two internal stratum-2 servers; every host, switch, firewall, sensor and</text>
+<text x="46" y="907" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">collector points at them (CIS 8.4). Offset &gt; 1 s raises a telemetry-health alert.</text>
+<text x="46" y="924" font-size="11.5" font-weight="400" fill="#5b6675" text-anchor="start">Sizing: ~2,500 flows/s and ~1,800 events/s peak; collectors kept below 60% load.</text>
+<rect x="665" y="140" width="330" height="150" rx="10" fill="#ffffff" stroke="#2f6fdb" stroke-width="1.8"/>
+<text x="681" y="164" font-size="14" font-weight="700" fill="#2f6fdb" text-anchor="start">Syslog collector / relay</text>
+<text x="681" y="186" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">RFC 5424 format, structured data</text>
+<text x="681" y="203" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">RFC 5425 TLS, TCP 6514, mutual certs</text>
+<text x="681" y="220" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Disk buffer if SIEM is unreachable</text>
+<text x="681" y="237" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Sources: Windows hosts, firewall,</text>
+<text x="681" y="254" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">switches, Suricata EVE (via shipper)</text>
+<rect x="665" y="310" width="330" height="130" rx="10" fill="#ffffff" stroke="#1e9e6a" stroke-width="1.8"/>
+<text x="681" y="334" font-size="14" font-weight="700" fill="#1e9e6a" text-anchor="start">IPFIX collector</text>
+<text x="681" y="356" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">RFC 7011, TCP 4739 / DTLS 4740</text>
+<text x="681" y="373" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Templates cached per exporter</text>
+<text x="681" y="390" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Unsampled on E1 and E2 only</text>
+<text x="681" y="407" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Fields: 5-tuple, octets, packets, times</text>
+<rect x="665" y="460" width="330" height="170" rx="10" fill="#ffffff" stroke="#e07b00" stroke-width="1.8"/>
+<text x="681" y="484" font-size="14" font-weight="700" fill="#e07b00" text-anchor="start">Suricata sensors S1-S3 (alert mode)</text>
+<text x="681" y="506" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">EVE JSON: alert, smb, rdp, flow</text>
+<text x="681" y="523" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">community_id on every record</text>
+<text x="681" y="540" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Rules SIDs 1000101-1000106</text>
+<text x="681" y="557" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Rule changes only from Git pipeline</text>
+<text x="681" y="574" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">(lint, suricata -T, replay, review,</text>
+<text x="681" y="591" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">pilot sensor, then all sensors)</text>
+<rect x="665" y="650" width="330" height="140" rx="10" fill="#ffffff" stroke="#c9d1db" stroke-width="1.2"/>
+<text x="681" y="674" font-size="14" font-weight="700" fill="#1d2733" text-anchor="start">Log store (inside SIEM)</text>
+<text x="681" y="696" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">90 days hot and searchable (CIS 8.10)</text>
+<text x="681" y="713" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">1 year archive, write-once storage</text>
+<text x="681" y="730" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">SHA-256 hash per daily batch</text>
+<text x="681" y="747" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">SOC: read-only; admins cannot delete</text>
+<text x="681" y="764" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Covers HIPAA 164.312(b) audit controls</text>
+<rect x="665" y="808" width="330" height="160" rx="10" fill="#ffffff" stroke="#7a5cc7" stroke-width="1.5"/>
+<text x="681" y="832" font-size="14" font-weight="700" fill="#7a5cc7" text-anchor="start">Telemetry health checks</text>
+<text x="681" y="854" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Source heartbeat: alert if any source</text>
+<text x="681" y="871" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">  silent &gt; 15 min (CIS 8.2, 8.9)</text>
+<text x="681" y="888" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">IPFIX sequence gaps and template loss</text>
+<text x="681" y="905" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Weekly known test: file copy between</text>
+<text x="681" y="922" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">  lab hosts must appear in all three feeds</text>
+<rect x="1030" y="140" width="590" height="260" rx="10" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+<text x="1048" y="166" font-size="16" font-weight="700" fill="#1f3a5f" text-anchor="start">SIEM  -  memory and correlation</text>
+<text x="1048" y="190" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Normalizes all three feeds to common fields; joins on source IP, account, community_id, time.</text>
+<text x="1048" y="207" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Baseline: 30 days of account -&gt; host and host -&gt; host pairs.</text>
+<rect x="1048" y="221" width="38" height="22" rx="11" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2"/>
+<text x="1067.0" y="236.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">C1</text>
+<text x="1096" y="236" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">fan-out: one source, &gt;= 6 distinct hosts on TCP 445 in 10 min (from IPFIX)</text>
+<rect x="1048" y="245" width="38" height="22" rx="11" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2"/>
+<text x="1067.0" y="260.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">C2</text>
+<text x="1096" y="260" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">first-seen: account logs on to a server it never used before</text>
+<rect x="1048" y="269" width="38" height="22" rx="11" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2"/>
+<text x="1067.0" y="284.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">C3</text>
+<text x="1096" y="284" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">tier breach: help desk on a server; domain admin not from JUMP01</text>
+<rect x="1048" y="293" width="38" height="22" rx="11" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2"/>
+<text x="1067.0" y="308.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">C4</text>
+<text x="1096" y="308" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">remote service installed (7045) on a server</text>
+<rect x="1048" y="317" width="38" height="22" rx="11" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2"/>
+<text x="1067.0" y="332.5" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">S</text>
+<text x="1096" y="332" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Suricata SIDs 1000101-1000106</text>
+<rect x="1048" y="358" width="554" height="30" rx="6" fill="#eef2f8" stroke="#1f3a5f" stroke-width="1.2"/>
+<text x="1060" y="378" font-size="12" font-weight="700" fill="#1f3a5f" text-anchor="start">CASE = 2+ different detection types, same source, within 15 minutes  -&gt;  SOAR</text>
+<rect x="1030" y="420" width="285" height="210" rx="10" fill="#ffffff" stroke="#c9d1db" stroke-width="1.5"/>
+<text x="1048" y="446" font-size="15" font-weight="700" fill="#1d2733" text-anchor="start">XDR  -  endpoint + identity</text>
+<text x="1048" y="470" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Sees what the network cannot:</text>
+<text x="1048" y="487" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">LSASS access (T1003.001),</text>
+<text x="1048" y="504" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">process trees, Kerberos/NTLM</text>
+<text x="1048" y="521" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">anomalies, pass the hash.</text>
+<text x="1048" y="538" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Sends host alerts to SIEM;</text>
+<text x="1048" y="555" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">carries out isolation and</text>
+<text x="1048" y="572" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">host-firewall blocks for SOAR.</text>
+<rect x="1335" y="420" width="285" height="210" rx="10" fill="#ffffff" stroke="#c0392b" stroke-width="1.5"/>
+<text x="1353" y="446" font-size="15" font-weight="700" fill="#c0392b" text-anchor="start">SOAR  -  lateral movement playbook</text>
+<text x="1353" y="470" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">1  Enrich: asset tier, owner, CMDB</text>
+<text x="1353" y="487" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">2  Snapshot evidence (EVE, flows,</text>
+<text x="1353" y="504" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">    logons, 10 min pcap)</text>
+<text x="1353" y="521" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">3  Open ticket, page on-call</text>
+<text x="1353" y="538" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">4  Act per the automation table</text>
+<text x="1353" y="555" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">5  Every action has a tested undo</text>
+<text x="1353" y="572" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">    and a named owner</text>
+<rect x="1030" y="650" width="590" height="140" rx="10" fill="#ffffff" stroke="#c9d1db" stroke-width="1.2"/>
+<text x="1048" y="676" font-size="15" font-weight="700" fill="#1d2733" text-anchor="start">SOC analyst (24x7, two per night shift)</text>
+<text x="1048" y="700" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Approves containment on servers and clinical systems; works the case in the SIEM.</text>
+<text x="1048" y="717" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Target: case raised within minutes, analyst decision within 30 minutes.</text>
+<text x="1048" y="734" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">In the synthetic replay, the Day 1 activity forms a case 2.5 minutes after the first</text>
+<text x="1048" y="751" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">malicious SMB connection, versus 9 days in the real incident.</text>
+<rect x="1030" y="808" width="590" height="160" rx="10" fill="#fffaf2" stroke="#e07b00" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="1048" y="832" font-size="14" font-weight="700" fill="#e07b00" text-anchor="start">Sensor placement - why east-west is covered</text>
+<text x="1048" y="856" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">S1 core switch: workstation -&gt; workstation and workstation -&gt; server (steps 3-6)</text>
+<text x="1048" y="873" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">S2 internal firewall: server -&gt; clinical zone (step 8)</text>
+<text x="1048" y="890" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">S3 DC uplink: anything -&gt; domain controllers (steps 7, 9)</text>
+<text x="1048" y="907" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Blind spot: two hosts on the same access switch never cross a sensor;</text>
+<text x="1048" y="924" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">host firewall logs and XDR cover that hop.</text>
+<path d="M630 225 L650 225 L650 200 L662 200" fill="none" stroke="#2f6fdb" stroke-width="2.2" marker-end="url(#a-sys)"/>
+<path d="M630 395 L648 395 L648 350 L662 350" fill="none" stroke="#1e9e6a" stroke-width="2.2" marker-end="url(#a-ipf)"/>
+<path d="M630 505 L656 505 L656 380 L662 380" fill="none" stroke="#1e9e6a" stroke-width="2.2" marker-end="url(#a-ipf)"/>
+<path d="M630 495 L640 495 L640 250 L662 250" fill="none" stroke="#2f6fdb" stroke-width="2.2" marker-end="url(#a-sys)"/>
+<path d="M615 376 L644 376 L644 500 L662 500" fill="none" stroke="#e07b00" stroke-width="2.2" marker-end="url(#a-eve)"/>
+<path d="M615 486 L636 486 L636 530 L662 530" fill="none" stroke="#e07b00" stroke-width="2.2" marker-end="url(#a-eve)"/>
+<path d="M322 776 L334 776 L334 546 L652 546 L652 560 L662 560" fill="none" stroke="#e07b00" stroke-width="2.2" marker-end="url(#a-eve)"/>
+<path d="M322 700 L328 700 L328 539 L646 539 L646 270 L662 270" fill="none" stroke="#2f6fdb" stroke-width="2.2" marker-end="url(#a-sys)"/>
+<path d="M995 200 L1027 200" fill="none" stroke="#2f6fdb" stroke-width="2.2" marker-end="url(#a-sys)"/>
+<path d="M995 375 L1012 375 L1012 290 L1027 290" fill="none" stroke="#1e9e6a" stroke-width="2.2" marker-end="url(#a-ipf)"/>
+<path d="M995 540 L1018 540 L1018 340 L1027 340" fill="none" stroke="#e07b00" stroke-width="2.2" marker-end="url(#a-eve)"/>
+<path d="M1170 400 L1170 417" fill="none" stroke="#c0392b" stroke-width="2.2" marker-end="url(#a-act)"/>
+<path d="M1190 417 L1190 403" fill="none" stroke="#c0392b" stroke-width="2.2" marker-end="url(#a-act)"/>
+<path d="M1480 400 L1480 417" fill="none" stroke="#c0392b" stroke-width="2.2" marker-end="url(#a-act)"/>
+<path d="M1335 560 L1318 560" fill="none" stroke="#c0392b" stroke-width="2.2" marker-end="url(#a-act)"/>
+<path d="M1478 630 L1478 647" fill="none" stroke="#c0392b" stroke-width="2.2" marker-end="url(#a-act)"/>
+<path d="M1030 600 L1012 600 L1012 795 L640 795 L640 300 L630 300" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a-act)"/>
+<text x="30" y="996" font-size="15" font-weight="700" fill="#1d2733" text-anchor="start">Automation boundary on a clinical network  -  what SOAR does by itself vs. what waits for an analyst</text>
+<rect x="30" y="1008" width="1590" height="28" rx="4" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2"/>
+<text x="42" y="1027" font-size="12.5" font-weight="700" fill="#fff" text-anchor="start">Asset class</text>
+<text x="342" y="1027" font-size="12.5" font-weight="700" fill="#fff" text-anchor="start">Automatic (no human)</text>
+<text x="902" y="1027" font-size="12.5" font-weight="700" fill="#fff" text-anchor="start">Held for analyst approval</text>
+<rect x="30" y="1036" width="1590" height="30" rx="0" fill="#f4f6f9" stroke="#c9d1db" stroke-width="0.6"/>
+<text x="42" y="1056" font-size="11.5" font-weight="700" fill="#1d2733" text-anchor="start">Billing / office workstation</text>
+<text x="342" y="1056" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Isolate host via XDR when a CASE fires (2+ signals); notify user and manager</text>
+<text x="902" y="1056" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Release from isolation; re-image decision</text>
+<rect x="30" y="1066" width="1590" height="30" rx="0" fill="#ffffff" stroke="#c9d1db" stroke-width="0.6"/>
+<text x="42" y="1086" font-size="11.5" font-weight="700" fill="#1d2733" text-anchor="start">Nursing / shared clinical PC</text>
+<text x="342" y="1086" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Partial only: block outbound TCP 445/3389 from the host; keep EHR access up</text>
+<text x="902" y="1086" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Full isolation, after the charge nurse confirms a spare PC is in use</text>
+<rect x="30" y="1096" width="1590" height="30" rx="0" fill="#f4f6f9" stroke="#c9d1db" stroke-width="0.6"/>
+<text x="42" y="1116" font-size="11.5" font-weight="700" fill="#1d2733" text-anchor="start">Servers (FS01, APP01) and accounts</text>
+<text x="342" y="1116" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Evidence snapshot, page on-call, force re-auth of help desk account</text>
+<text x="902" y="1116" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Isolation, service stop, disabling a domain admin or service account</text>
+<rect x="30" y="1126" width="1590" height="30" rx="0" fill="#ffffff" stroke="#c9d1db" stroke-width="0.6"/>
+<text x="42" y="1146" font-size="11.5" font-weight="700" fill="#1d2733" text-anchor="start">Tier 0 + clinical (DCs, JUMP01, EHR, PACS, biomed)</text>
+<text x="342" y="1146" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Evidence snapshot and page within 5 minutes; nothing else</text>
+<text x="902" y="1146" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">All containment; Clinical Engineering and the IT director consulted first</text>
+<text x="30" y="1180" font-size="12" font-weight="700" fill="#1d2733" text-anchor="start">Legend:</text>
+<line x1="100" y1="1176" x2="130" y2="1176" stroke="#2f6fdb" stroke-width="3"/>
+<text x="138" y="1180" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">syslog RFC 5424 over TLS (RFC 5425)</text>
+<line x1="400" y1="1176" x2="430" y2="1176" stroke="#1e9e6a" stroke-width="3"/>
+<text x="438" y="1180" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">IPFIX flow records (RFC 7011)</text>
+<line x1="700" y1="1176" x2="730" y2="1176" stroke="#e07b00" stroke-width="3"/>
+<text x="738" y="1180" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">Suricata EVE alerts / mirrored traffic</text>
+<line x1="1000" y1="1176" x2="1030" y2="1176" stroke="#c0392b" stroke-width="3"/>
+<text x="1038" y="1180" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">case, playbook; dashed = containment to host</text>
+<circle cx="1320" cy="1175" r="15" fill="#e07b00" stroke="#fff" stroke-width="2"/>
+<text x="1320" y="1180" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">S</text>
+<text x="1342" y="1180" font-size="11.5" font-weight="400" fill="#1d2733" text-anchor="start">east-west Suricata sensor</text>
+<text x="1620" y="1261" font-size="10.5" font-weight="400" fill="#5b6675" text-anchor="end">CIS v8.1: 8.2 collect, 8.4 time sync, 8.9 centralize, 8.10 retain 90 days, 13.3 NIDS, 13.4 filter between segments, 13.6 flow logs</text>
+</svg>
