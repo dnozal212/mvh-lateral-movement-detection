@@ -13,26 +13,26 @@ Individual detections after the baseline period: 45
 Correlated cases (2+ independent detection types, same source, 15 min): 6
 
 Case 1  source 10.20.14.37  opened 2026-10-23 14:24:30 UTC  (+0:02:30 after first malicious SMB)
-   09:22:36  S1000102           MVH LATERAL SMB admin share fan-out between workstations
-   09:22:54  S1000102           MVH LATERAL SMB admin share fan-out between workstations
-   09:23:03  S1000102           MVH LATERAL SMB admin share fan-out between workstations
+   14:22:36  S1000102           MVH LATERAL SMB admin share fan-out between workstations
+   14:22:54  S1000102           MVH LATERAL SMB admin share fan-out between workstations
+   14:23:03  S1000102           MVH LATERAL SMB admin share fan-out between workstations
    14:23:52  C1 fan-out         9 distinct hosts on TCP 445 in 112s
    14:23:52  C2 first-seen      hd-tnguyen -> FS01.mvh.local (type 3), never seen in 30-day baseline
    14:23:52  C3 tier breach     help desk account hd-tnguyen logged on to server FS01.mvh.local
-   09:23:52  S1000101           MVH LATERAL SMB admin share on server from non-admin source
-   09:23:52  S1000103           MVH LATERAL executable written over SMB from workstation
-   09:23:58  S1000106           MVH LATERAL remote service control (svcctl pipe) over SMB
+   14:23:52  S1000101           MVH LATERAL SMB admin share on server from non-admin source
+   14:23:52  S1000103           MVH LATERAL executable written over SMB from workstation
+   14:23:58  S1000106           MVH LATERAL remote service control (svcctl pipe) over SMB
    14:23:59  C4 service create  service installed on FS01.mvh.local by hd-tnguyen
-   09:24:28  S1000104           MVH LATERAL RDP from workstation to server bypassing jump host
+   14:24:28  S1000104           MVH LATERAL RDP from workstation to server bypassing jump host
    14:24:30  C3 tier breach     help desk account hd-tnguyen logged on to server FS01.mvh.local
 
-Case 2  source 10.30.0.21  opened 2026-10-23 12:26:28 UTC  (+3:04:28 after first malicious SMB)
-   12:24:28  S1000105           MVH LATERAL RDP to domain controller not from jump host
-   12:24:28  S1000105           MVH LATERAL RDP to domain controller not from jump host
-   12:24:28  S1000105           MVH LATERAL RDP to domain controller not from jump host
+Case 2  source 10.30.0.21  opened 2026-10-23 17:26:28 UTC  (+3:04:28 after first malicious SMB)
+   17:24:28  S1000105           MVH LATERAL RDP to domain controller not from jump host
+   17:24:28  S1000105           MVH LATERAL RDP to domain controller not from jump host
+   17:24:28  S1000105           MVH LATERAL RDP to domain controller not from jump host
    17:24:30  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
    17:26:28  C3 tier breach     domain admin da-rpatel logon to DC01.mvh.local not from JUMP01
-   12:26:28  S1000101           MVH LATERAL SMB admin share on server from non-admin source
+   17:26:28  S1000101           MVH LATERAL SMB admin share on server from non-admin source
 
 Case 3  source 10.30.0.21  opened 2026-10-24 04:37:00 UTC  (+14:15:00 after first malicious SMB)
    04:27:02  C2 first-seen      da-rpatel -> DC02.mvh.local (type 10), never seen in 30-day baseline

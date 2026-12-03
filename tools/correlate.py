@@ -113,7 +113,7 @@ def suricata(eve_path):
             r = json.loads(line)
             if r.get("event_type") == "alert":
                 a = r["alert"]
-                hits.append(("S%d" % a["signature_id"], ts(r["timestamp"].replace("+0000", "+00:00")),
+                hits.append(("S%d" % a["signature_id"], ts(r["timestamp"]).astimezone(dt.timezone.utc),
                              r["src_ip"], a["signature"]))
     return hits
 
