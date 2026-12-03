@@ -13,7 +13,7 @@ Individual detections after the baseline period: 45
 Correlated cases (2+ independent detection types, same source, 15 min): 6
 
 Case 1  source 10.20.14.37  opened 2026-10-23 14:24:30 UTC  (+0:02:30 after first malicious SMB)
-   09:22:09  S1000102           MVH LATERAL SMB admin share fan-out between workstations
+   09:22:36  S1000102           MVH LATERAL SMB admin share fan-out between workstations
    09:22:54  S1000102           MVH LATERAL SMB admin share fan-out between workstations
    09:23:03  S1000102           MVH LATERAL SMB admin share fan-out between workstations
    14:23:52  C1 fan-out         9 distinct hosts on TCP 445 in 112s
