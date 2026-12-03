@@ -25,6 +25,7 @@ alert rdp $WORKSTATION_NET any -> $SERVER_NET any (msg:"MVH LATERAL RDP from wor
 #     Highest priority: domain controller control reaches every clinical system.
 alert rdp [$HOME_NET,!$JUMP_HOST] any -> $DC_SERVERS any (msg:"MVH LATERAL RDP to domain controller not from jump host"; flow:established,to_server; classtype:policy-violation; priority:1; sid:1000105; rev:1; metadata:mitre_tactic_id TA0008, mitre_technique_id T1021.001, mitre_technique_id T1078.002, created_at 2026_11_29, updated_at 2026_11_29;)
 
-# R6  T1569.002 via T1021.002 - Service Control Manager pipe opened over SMB (PsExec-style remote
-#     execution) from anything other than the approved admin sources.
-alert smb [$HOME_NET,!$ADMIN_SOURCES] any -> $HOME_NET any (msg:"MVH LATERAL remote service control (svcctl pipe) over SMB"; flow:established,to_server; smb.named_pipe; content:"svcctl"; nocase; endswith; classtype:policy-violation; sid:1000106; rev:1; metadata:mitre_tactic_id TA0002, mitre_technique_id T1569.002, mitre_technique_id T1021.002, created_at 2026_11_29, updated_at 2026_11_29;)
+# R6  T1569.002 via T1021.002 - Service Control Manager pipe (svcctl) opened over SMB, the way
+#     PsExec creates a remote service. Rev 2: smb.named_pipe inspects the IPC$ tree connect, not the
+#     pipe opened by CREATE, so rev 1 never fired. Now matches the UTF-16LE pipe name in the SMB2 stream.
+alert smb [$HOME_NET,!$ADMIN_SOURCES] any -> $HOME_NET any (msg:"MVH LATERAL remote service control (svcctl pipe) over SMB"; flow:established,to_server; content:"|fe|SMB"; content:"s|00|v|00|c|00|c|00|t|00|l|00|"; nocase; distance:0; classtype:policy-violation; sid:1000106; rev:2; metadata:mitre_tactic_id TA0002, mitre_technique_id T1569.002, mitre_technique_id T1021.002, created_at 2026_11_29, updated_at 2026_12_03;)
